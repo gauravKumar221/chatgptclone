@@ -109,7 +109,7 @@ export function ChatInterface() {
           <SidebarTrigger className="md:hidden" />
           <Select name="model" value={model} onValueChange={setModel}>
             <SelectTrigger id="model-select" className="w-auto border-0 shadow-none text-lg font-semibold">
-               <SelectValue>
+              <SelectValue>
                 {models.find((m) => m.id === model)?.name}
               </SelectValue>
             </SelectTrigger>
@@ -237,7 +237,7 @@ export function ChatInterface() {
             <Textarea
               name="prompt"
               placeholder="Ask anything..."
-              className="pl-12 pr-24 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
+              className="pl-14 pr-24 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
