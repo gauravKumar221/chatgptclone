@@ -178,7 +178,7 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border-2 shadow-sm pr-12">
+           <div className="relative flex w-full items-center rounded-full border-2 shadow-sm">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                   <Button type="button" size="icon" className="m-1 h-9 w-9 shrink-0 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
@@ -223,7 +223,7 @@ export function ChatInterface() {
             <Textarea
               name="prompt"
               placeholder="Say anything..."
-              className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2"
+              className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2 pr-20"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
