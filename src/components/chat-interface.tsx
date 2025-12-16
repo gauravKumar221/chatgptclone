@@ -206,9 +206,6 @@ export function ChatInterface() {
             />
             <div className="absolute right-2.5 flex items-center gap-1">
               <Button type="button" variant="ghost" size="icon" className="text-teal-500 rounded-full">
-                <Lightbulb className="w-5 h-5"/>
-              </Button>
-              <Button type="button" variant="ghost" size="icon" className="text-teal-500 rounded-full">
                 <GoogleIcon className="w-5 h-5"/>
               </Button>
               <Button type="button" variant="ghost" size="icon">
