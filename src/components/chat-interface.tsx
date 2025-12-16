@@ -84,7 +84,7 @@ export function ChatInterface() {
                     <SelectItem key={m.id} value={m.id}>
                       <div className="flex flex-col">
                         <span className="font-semibold">{m.name}</span>
-                        <span className="text-xs text-muted-foreground">{m.description}</span>
+                        <span className="text-xs text-muted-foreground whitespace-normal">{m.description}</span>
                       </div>
                     </SelectItem>
                   ))}
@@ -161,7 +161,16 @@ export function ChatInterface() {
         </div>
         
         <div className="p-4 border-t bg-background">
-          <form action={formAction} className="relative">
+          <form
+            action={(formData) => {
+              setMessages((prev) => [
+                ...prev,
+                { id: 'user-prompt', role: 'user', content: formData.get('prompt') as string },
+              ]);
+              formAction(formData);
+            }}
+            className="relative"
+          >
              <input type="hidden" name="model" value={model} />
              <input type="hidden" name="temperature" value={temperature[0]} />
              <input type="hidden" name="maxTokens" value={maxTokens[0]} />
