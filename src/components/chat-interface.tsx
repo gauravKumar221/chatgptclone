@@ -178,10 +178,10 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border bg-white shadow-sm">
+           <div className="relative flex w-full items-center rounded-full border bg-white shadow-sm focus-within:ring-2 focus-within:ring-ring">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                  <Button type="button" size="icon" className="m-1 flex-shrink-0 h-9 w-9 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Button type="button" size="icon" className="m-1 flex-shrink-0 h-9 w-9 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
                       <Plus className="h-5 w-5" />
                   </Button>
               </DropdownMenuTrigger>
