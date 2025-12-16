@@ -54,6 +54,26 @@ function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
+function PaperPlaneIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="m22 2-11 11" />
+    </svg>
+  );
+}
+
 export function ChatInterface() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -178,14 +198,34 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border bg-background shadow-sm">
-              <Button type="button" variant="ghost" size="icon" className="rounded-full flex-shrink-0 ml-2">
-                <Plus className="h-5 w-5" />
-              </Button>
+           <div className="relative flex w-full items-center rounded-full border bg-card shadow-sm">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="ghost" size="icon" className="rounded-full flex-shrink-0 ml-2 bg-primary/20 text-primary hover:bg-primary/30">
+                    <Plus className="h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-60">
+                  <DropdownMenuLabel>Attach</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    <Image className="mr-2 h-4 w-4" />
+                    <span>Photos & Files</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Telescope className="mr-2 h-4 w-4" />
+                    <span>Create image</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <ShoppingBag className="mr-2 h-4 w-4" />
+                    <span>Shop products</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Textarea
                 name="prompt"
-                placeholder="Ask anything"
-                className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2"
+                placeholder="Say anything..."
+                className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-3"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 onKeyDown={(e) => {
@@ -208,9 +248,9 @@ export function ChatInterface() {
                   size="icon" 
                   disabled={isPending || !prompt.trim()}
                   aria-label="Send prompt"
-                  className="rounded-full bg-black text-white hover:bg-black/80 disabled:bg-muted disabled:text-muted-foreground h-9 w-9"
+                  className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground h-9 w-9"
                 >
-                  {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SoundWaveIcon className="h-5 w-5" />}
+                  {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <PaperPlaneIcon className="h-5 w-5" />}
                 </Button>
               </div>
           </div>
