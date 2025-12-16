@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useActionState } from 'react';
-import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Lightbulb } from 'lucide-react';
+import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Paperclip, Image, Telescope, ShoppingBag, Lightbulb, MoreHorizontal, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -17,6 +17,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuPortal
 } from "@/components/ui/dropdown-menu"
 import { ThemeToggle } from './theme-toggle';
 
@@ -175,13 +179,51 @@ export function ChatInterface() {
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
           <div className="relative flex items-center">
-            <Button type="button" variant="ghost" size="icon" className="absolute left-2.5">
-              <Plus className="h-5 w-5" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="ghost" size="icon" className="absolute left-2.5">
+                  <Plus className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem>
+                  <Paperclip className="mr-2 h-4 w-4" />
+                  <span>Add photos & files</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Image className="mr-2 h-4 w-4" />
+                  <span>Create image</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Telescope className="mr-2 h-4 w-4" />
+                  <span>Deep research</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  <span>Shopping research</span>
+                </DropdownMenuItem>
+                 <DropdownMenuItem>
+                  <Lightbulb className="mr-2 h-4 w-4" />
+                  <span>Thinking</span>
+                </DropdownMenuItem>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <MoreHorizontal className="mr-2 h-4 w-4" />
+                    <span>More</span>
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuPortal>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem>More Option 1</DropdownMenuItem>
+                      <DropdownMenuItem>More Option 2</DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuPortal>
+                </DropdownMenuSub>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Textarea
               name="prompt"
               placeholder="Ask anything..."
-              className="pr-40 pl-12 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
+              className="pr-24 pl-12 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
