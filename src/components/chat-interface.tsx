@@ -54,20 +54,6 @@ function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg 
-      {...props}
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 24 24" 
-      fill="currentColor"
-    >
-      <path d="M5.636 18.364a9 9 0 1 1 12.728 0A9 9 0 0 1 5.636 18.364ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
-      <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
-    </svg>
-  )
-}
-
 export function ChatInterface() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -192,12 +178,12 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-          <div className="relative flex items-center">
-             <DropdownMenu>
+           <div className="relative flex w-full items-center rounded-full border-2 shadow-sm pr-12">
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon" className="absolute left-2.5">
-                  <Plus className="h-5 w-5" />
-                </Button>
+                  <Button type="button" size="icon" className="m-1 h-9 w-9 shrink-0 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
+                      <Plus className="h-5 w-5" />
+                  </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem>
@@ -236,8 +222,8 @@ export function ChatInterface() {
             </DropdownMenu>
             <Textarea
               name="prompt"
-              placeholder="Ask anything..."
-              className="pl-14 pr-24 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
+              placeholder="Say anything..."
+              className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
@@ -251,8 +237,8 @@ export function ChatInterface() {
               required
               disabled={isPending}
             />
-            <div className="absolute right-2.5 flex items-center gap-1">
-              <Button type="button" variant="ghost" size="icon">
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              <Button type="button" variant="ghost" size="icon" className="rounded-full">
                 <Mic className="h-5 w-5" />
               </Button>
               <Button 
@@ -262,7 +248,7 @@ export function ChatInterface() {
                 aria-label="Send prompt"
                 className="rounded-full bg-black text-white hover:bg-black/80 disabled:bg-muted disabled:text-muted-foreground"
               >
-                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SoundWaveIcon className="h-5 w-5" />}
+                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
               </Button>
             </div>
           </div>
