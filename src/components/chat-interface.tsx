@@ -11,13 +11,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 import { models } from '@/lib/mock-data';
 import type { ChatMessage } from '@/lib/types';
 import { generateResponse } from '@/lib/actions';
 import { ChatBubble } from './chat-bubble';
 import { ThemeToggle } from './theme-toggle';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 const initialMessages: ChatMessage[] = [
   {
@@ -77,7 +77,9 @@ export function ChatInterface() {
               <Label htmlFor="model-select" className="text-sm font-medium">Model</Label>
               <Select name="model" value={model} onValueChange={setModel}>
                 <SelectTrigger id="model-select" className="w-full mt-2">
-                  <SelectValue placeholder="Select a model" />
+                  <SelectValue asChild>
+                    <span>{models.find(m => m.id === model)?.name}</span>
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {models.map((m) => (
