@@ -173,15 +173,15 @@ export function ChatInterface() {
             ]);
             formAction(formData);
           }}
-          className="relative max-w-3xl mx-auto"
+          className="max-w-3xl mx-auto"
         >
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border-2 shadow-sm">
+           <div className="relative flex w-full items-center rounded-full border bg-white shadow-sm">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                  <Button type="button" size="icon" className="m-1 h-9 w-9 shrink-0 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Button type="button" size="icon" className="m-1 flex-shrink-0 h-9 w-9 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
                       <Plus className="h-5 w-5" />
                   </Button>
               </DropdownMenuTrigger>
