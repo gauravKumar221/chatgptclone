@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useActionState } from 'react';
-import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Paperclip, Image, Telescope, ShoppingBag, Lightbulb, MoreHorizontal, ChevronRight } from 'lucide-react';
+import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Paperclip, Image, Telescope, ShoppingBag, Lightbulb, MoreHorizontal, ChevronRight, Gavel } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -54,6 +54,20 @@ function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
+function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg 
+      {...props}
+      xmlns="http://www.w3.org/2000/svg" 
+      viewBox="0 0 24 24" 
+      fill="currentColor"
+    >
+      <path d="M5.636 18.364a9 9 0 1 1 12.728 0A9 9 0 0 1 5.636 18.364ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+      <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+    </svg>
+  )
+}
+
 export function ChatInterface() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -95,7 +109,7 @@ export function ChatInterface() {
           <SidebarTrigger className="md:hidden" />
           <Select name="model" value={model} onValueChange={setModel}>
             <SelectTrigger id="model-select" className="w-auto border-0 shadow-none text-lg font-semibold">
-              <SelectValue>
+               <SelectValue>
                 {models.find((m) => m.id === model)?.name}
               </SelectValue>
             </SelectTrigger>
@@ -179,7 +193,7 @@ export function ChatInterface() {
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
           <div className="relative flex items-center">
-            <DropdownMenu>
+             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="ghost" size="icon" className="absolute left-2.5">
                   <Plus className="h-5 w-5" />
@@ -223,7 +237,7 @@ export function ChatInterface() {
             <Textarea
               name="prompt"
               placeholder="Ask anything..."
-              className="pr-24 pl-12 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
+              className="pl-12 pr-24 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
