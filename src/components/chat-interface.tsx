@@ -17,6 +17,7 @@ import type { ChatMessage } from '@/lib/types';
 import { generateResponse } from '@/lib/actions';
 import { ChatBubble } from './chat-bubble';
 import { ThemeToggle } from './theme-toggle';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 const initialMessages: ChatMessage[] = [
   {
