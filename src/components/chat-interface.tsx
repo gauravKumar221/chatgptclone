@@ -50,15 +50,6 @@ function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 10.5c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 9c2.5 0 4.5-2.02 4.5-4.5h-9c0 2.48 2 4.5 4.5 4.5z"/>
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-        </svg>
-    )
-}
-
 export function ChatInterface() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -205,9 +196,6 @@ export function ChatInterface() {
               disabled={isPending}
             />
             <div className="absolute right-2.5 flex items-center gap-1">
-              <Button type="button" variant="ghost" size="icon" className="text-teal-500 rounded-full">
-                <GoogleIcon className="w-5 h-5"/>
-              </Button>
               <Button type="button" variant="ghost" size="icon">
                 <Mic className="h-5 w-5" />
               </Button>
