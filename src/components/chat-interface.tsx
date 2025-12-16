@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useActionState } from 'react';
-import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2 } from 'lucide-react';
+import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -28,6 +28,36 @@ import { ChatBubble } from './chat-bubble';
 import { cn } from '@/lib/utils';
 
 const initialMessages: ChatMessage[] = [];
+
+function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M2 10v4" />
+      <path d="M6 7v10" />
+      <path d="M10 4v16" />
+      <path d="M14 7v10" />
+      <path d="M18 10v4" />
+    </svg>
+  )
+}
+
+function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 10.5c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 9c2.5 0 4.5-2.02 4.5-4.5h-9c0 2.48 2 4.5 4.5 4.5z"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        </svg>
+    )
+}
 
 export function ChatInterface() {
   const { toast } = useToast();
@@ -70,8 +100,8 @@ export function ChatInterface() {
           <SidebarTrigger className="md:hidden" />
           <Select name="model" value={model} onValueChange={setModel}>
             <SelectTrigger id="model-select" className="w-auto border-0 shadow-none text-lg font-semibold">
-              <SelectValue asChild>
-                <span>{models.find(m => m.id === model)?.name}</span>
+              <SelectValue>
+                {models.find((m) => m.id === model)?.name}
               </SelectValue>
             </SelectTrigger>
             <SelectContent align="start">
@@ -160,7 +190,7 @@ export function ChatInterface() {
             <Textarea
               name="prompt"
               placeholder="Ask anything..."
-              className="pr-24 pl-12 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
+              className="pr-40 pl-12 min-h-[52px] resize-none rounded-full border-2 shadow-sm"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               onKeyDown={(e) => {
@@ -175,6 +205,12 @@ export function ChatInterface() {
               disabled={isPending}
             />
             <div className="absolute right-2.5 flex items-center gap-1">
+              <Button type="button" variant="ghost" size="icon" className="text-teal-500 rounded-full">
+                <Lightbulb className="w-5 h-5"/>
+              </Button>
+              <Button type="button" variant="ghost" size="icon" className="text-teal-500 rounded-full">
+                <GoogleIcon className="w-5 h-5"/>
+              </Button>
               <Button type="button" variant="ghost" size="icon">
                 <Mic className="h-5 w-5" />
               </Button>
@@ -183,9 +219,9 @@ export function ChatInterface() {
                 size="icon" 
                 disabled={isPending || !prompt.trim()}
                 aria-label="Send prompt"
-                className={cn(!prompt.trim() && "bg-muted text-muted-foreground hover:bg-muted")}
+                className="rounded-full bg-black text-white hover:bg-black/80 disabled:bg-muted disabled:text-muted-foreground"
               >
-                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SoundWaveIcon className="h-5 w-5" />}
               </Button>
             </div>
           </div>
