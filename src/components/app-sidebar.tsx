@@ -1,0 +1,118 @@
+'use client';
+
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  useSidebar,
+} from '@/components/ui/sidebar';
+import {
+  Home,
+  Library,
+  MessageSquare,
+  Search,
+  Settings,
+  User,
+  Projector,
+  BotMessageSquare,
+  ChevronDown
+} from 'lucide-react';
+import { Button } from './ui/button';
+
+const chatHistory = [
+  'Create register JSON',
+  'Frontend developer role me...',
+  'Social media branding design',
+  'Shorten introduction letter',
+  'Next.js installation guide',
+  'Email for job application',
+  'Period late hone par tips',
+];
+
+export function AppSidebar() {
+  const { setOpenMobile } = useSidebar();
+  return (
+    <Sidebar
+      collapsible="icon"
+      className="border-sidebar-border"
+      defaultOpen={true}
+    >
+      <SidebarContent>
+        <SidebarHeader className="h-14">
+            <Button variant="ghost" className="w-full justify-start gap-2">
+                <MessageSquare className="size-5" />
+                <span>New Chat</span>
+            </Button>
+        </SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton leftIcon={<Search />} tooltip="Search chats">
+              Search chats
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton leftIcon={<Library />} tooltip="Library">
+              Library
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton leftIcon={<BotMessageSquare />} tooltip="GPTs">
+                GPTs
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton leftIcon={<Projector />} tooltip="Projects">
+                Projects
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+
+        <SidebarGroup className="mt-4">
+            <SidebarGroupLabel className='flex items-center'>
+                <span>Your chats</span>
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+                <SidebarMenu>
+                    {chatHistory.map((chat, index) => (
+                         <SidebarMenuItem key={index}>
+                            <SidebarMenuButton variant="ghost" className="h-8">
+                                {chat}
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+            </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>
+              <Avatar className="size-7">
+                <AvatarFallback>GK</AvatarFallback>
+                <AvatarImage src="https://picsum.photos/seed/1/32/32" />
+              </Avatar>
+              <span>Gaurav Kumar</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
