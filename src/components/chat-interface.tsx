@@ -178,79 +178,41 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border bg-white shadow-sm focus-within:ring-2 focus-within:ring-ring">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                  <Button type="button" size="icon" className="m-1 flex-shrink-0 h-9 w-9 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
-                      <Plus className="h-5 w-5" />
-                  </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem>
-                  <Paperclip className="mr-2 h-4 w-4" />
-                  <span>Add photos & files</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Image className="mr-2 h-4 w-4" />
-                  <span>Create image</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Telescope className="mr-2 h-4 w-4" />
-                  <span>Deep research</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <ShoppingBag className="mr-2 h-4 w-4" />
-                  <span>Shopping research</span>
-                </DropdownMenuItem>
-                 <DropdownMenuItem>
-                  <Lightbulb className="mr-2 h-4 w-4" />
-                  <span>Thinking</span>
-                </DropdownMenuItem>
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
-                    <MoreHorizontal className="mr-2 h-4 w-4" />
-                    <span>More</span>
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuPortal>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem>More Option 1</DropdownMenuItem>
-                      <DropdownMenuItem>More Option 2</DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuPortal>
-                </DropdownMenuSub>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Textarea
-              name="prompt"
-              placeholder="Say anything..."
-              className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2 pr-20"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  if (!isPending && prompt.trim()) {
-                    (e.target as HTMLTextAreaElement).closest('form')?.requestSubmit();
+           <div className="relative flex w-full items-center rounded-full border bg-background shadow-sm">
+              <Button type="button" variant="ghost" size="icon" className="rounded-full flex-shrink-0 ml-2">
+                <Plus className="h-5 w-5" />
+              </Button>
+              <Textarea
+                name="prompt"
+                placeholder="Ask anything"
+                className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-2"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (!isPending && prompt.trim()) {
+                      (e.target as HTMLTextAreaElement).closest('form')?.requestSubmit();
+                    }
                   }
-                }
-              }}
-              required
-              disabled={isPending}
-            />
-            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-              <Button type="button" variant="ghost" size="icon" className="rounded-full">
-                <Mic className="h-5 w-5" />
-              </Button>
-              <Button 
-                type="submit" 
-                size="icon" 
-                disabled={isPending || !prompt.trim()}
-                aria-label="Send prompt"
-                className="rounded-full bg-black text-white hover:bg-black/80 disabled:bg-muted disabled:text-muted-foreground"
-              >
-                {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-              </Button>
-            </div>
+                }}
+                required
+                disabled={isPending}
+              />
+              <div className="flex items-center gap-1 mr-2">
+                <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                  <Mic className="h-5 w-5" />
+                </Button>
+                <Button 
+                  type="submit" 
+                  size="icon" 
+                  disabled={isPending || !prompt.trim()}
+                  aria-label="Send prompt"
+                  className="rounded-full bg-black text-white hover:bg-black/80 disabled:bg-muted disabled:text-muted-foreground h-9 w-9"
+                >
+                  {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SoundWaveIcon className="h-5 w-5" />}
+                </Button>
+              </div>
           </div>
         </form>
       </div>
