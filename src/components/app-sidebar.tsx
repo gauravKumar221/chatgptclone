@@ -49,15 +49,15 @@ export function AppSidebar() {
       className="border-sidebar-border"
       defaultOpen={true}
     >
-      <SidebarContent>
-        <SidebarHeader className="h-14 flex items-center justify-start p-2.5">
+      <SidebarContent className="p-2.5">
+        <SidebarHeader className="h-14 flex items-center justify-center">
             <SidebarTrigger>
               <LogoIcon />
             </SidebarTrigger>
         </SidebarHeader>
-        <SidebarMenu className="flex-1">
+        <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="New chat" >
+            <SidebarMenuButton tooltip="New chat">
               <NewChatIcon />
               <span className="group-data-[collapsible=icon]:hidden">New chat</span>
               <SidebarMenuBadge className="group-data-[collapsible=icon]:hidden">Ctrl+Shift+O</SidebarMenuBadge>
