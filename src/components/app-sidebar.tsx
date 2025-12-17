@@ -64,27 +64,27 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton leftIcon={<Search />} tooltip="Search chats">
-              Search chats
+              <span className="group-data-[collapsible=icon]:hidden">Search chats</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton leftIcon={<Library />} tooltip="Library">
-              Library
+              <span className="group-data-[collapsible=icon]:hidden">Library</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton leftIcon={<BotMessageSquare />} tooltip="GPTs">
-                GPTs
+                <span className="group-data-[collapsible=icon]:hidden">GPTs</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton leftIcon={<Projector />} tooltip="Projects">
-                Projects
+                <span className="group-data-[collapsible=icon]:hidden">Projects</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
 
-        <SidebarGroup className="mt-4">
+        <SidebarGroup className="mt-4 group-data-[collapsible=icon]:hidden">
             <SidebarGroupLabel className='flex items-center'>
                 <span>Your chats</span>
             </SidebarGroupLabel>
