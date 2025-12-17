@@ -54,10 +54,10 @@ export function AppSidebar() {
       defaultOpen={true}
     >
       <SidebarContent>
-        <SidebarHeader className="h-14 flex items-center justify-between">
+        <SidebarHeader className="h-14 flex items-center justify-between px-2">
             <Button variant="ghost" className="w-full justify-start gap-2">
                 <MessageSquare className="size-5" />
-                <span>New Chat</span>
+                <span className="group-data-[collapsible=icon]:hidden">New Chat</span>
             </Button>
             <SidebarTrigger />
         </SidebarHeader>
@@ -110,7 +110,7 @@ export function AppSidebar() {
                 <AvatarFallback>GK</AvatarFallback>
                 <AvatarImage src="https://picsum.photos/seed/1/32/32" />
               </Avatar>
-              <span>Gaurav Kumar</span>
+              <span className="group-data-[collapsible=icon]:hidden">Gaurav Kumar</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
