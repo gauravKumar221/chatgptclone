@@ -80,50 +80,52 @@ export function ChatInterface() {
 
   return (
     <div className="flex flex-col h-screen">
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
-        <div className="flex items-center gap-2">
-          <SidebarTrigger className="md:hidden" />
-          <Select name="model" value={model} onValueChange={setModel}>
-            <SelectTrigger id="model-select" className="w-auto border-0 shadow-none text-lg font-semibold">
-              <SelectValue>
-                {models.find((m) => m.id === model)?.name}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent align="start">
-              {models.map((m) => (
-                <SelectItem key={m.id} value={m.id}>
-                  <div className="flex items-center gap-2">
-                    {m.id.startsWith('gpt-4') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
-                    <div className="flex flex-col">
-                      <span className="font-semibold">{m.name}</span>
-                      <span className="text-xs text-muted-foreground whitespace-normal">{m.description}</span>
+      <header className="sticky top-0 z-10 p-3">
+        <div className="flex h-14 items-center justify-between gap-4 rounded-full border bg-background/70 px-4 shadow-sm backdrop-blur-md sm:px-6">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger className="md:hidden" />
+            <Select name="model" value={model} onValueChange={setModel}>
+              <SelectTrigger id="model-select" className="w-auto border-0 shadow-none text-lg font-semibold">
+                <SelectValue>
+                  {models.find((m) => m.id === model)?.name}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent align="start">
+                {models.map((m) => (
+                  <SelectItem key={m.id} value={m.id}>
+                    <div className="flex items-center gap-2">
+                      {m.id.startsWith('gpt-4') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
+                      <div className="flex flex-col">
+                        <span className="font-semibold">{m.name}</span>
+                        <span className="text-xs text-muted-foreground whitespace-normal">{m.description}</span>
+                      </div>
                     </div>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="rounded-full">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src="https://picsum.photos/seed/user/32/32" alt="User" />
+                  <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuItem>Support</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <ThemeToggle />
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Log out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-full">
-              <Avatar className="h-8 w-8">
-                <AvatarImage src="https://picsum.photos/seed/user/32/32" alt="User" />
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Support</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <ThemeToggle />
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Log out</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
       </header>
 
       <main className="flex-1 overflow-hidden">
