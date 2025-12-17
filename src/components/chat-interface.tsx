@@ -83,6 +83,7 @@ export function ChatInterface() {
   const [state, formAction, isPending] = useActionState(generateResponse, null);
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (state?.response) {
@@ -106,6 +107,16 @@ export function ChatInterface() {
       });
     }
   }, [messages]);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      const scrollHeight = textareaRef.current.scrollHeight;
+      const maxHeight = 200; // max height 
+      textareaRef.current.style.height = `${Math.min(scrollHeight, maxHeight)}px`;
+      textareaRef.current.style.overflowY = scrollHeight > maxHeight ? 'auto' : 'hidden';
+    }
+  }, [prompt]);
 
 
   return (
@@ -223,6 +234,7 @@ export function ChatInterface() {
                 </DropdownMenuContent>
               </DropdownMenu>
               <Textarea
+                ref={textareaRef}
                 name="prompt"
                 placeholder="Say anything..."
                 className="flex-1 bg-transparent border-0 shadow-none resize-none min-h-[52px] p-3"
@@ -236,6 +248,7 @@ export function ChatInterface() {
                     }
                   }
                 }}
+                rows={1}
                 required
                 disabled={isPending}
               />
