@@ -225,7 +225,7 @@ export function ChatInterface() {
               <Textarea
                 name="prompt"
                 placeholder="Say anything..."
-                className="flex-1 bg-transparent border-0 shadow-none resize-none focus-visible:ring-0 min-h-[52px] p-3"
+                className="flex-1 bg-transparent border-0 shadow-none resize-none min-h-[52px] p-3"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 onKeyDown={(e) => {
