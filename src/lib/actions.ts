@@ -6,7 +6,7 @@ import { intelligentDefaults } from '@/ai/flows/intelligent-defaults';
 import type { ChatMessage } from './types';
 import { models } from './mock-data';
 import { ai } from '@/ai/genkit';
-import { streamText } from 'genkit/ai';
+import { streamText } from 'genkit';
 
 const generateResponseSchema = z.object({
   prompt: z.string().min(1, { message: 'Prompt cannot be empty.' }),
