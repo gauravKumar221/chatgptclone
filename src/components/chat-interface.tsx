@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useActionState } from 'react';
-import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Paperclip, Image, Telescope, ShoppingBag, Lightbulb, MoreHorizontal, ChevronRight, Gavel } from 'lucide-react';
+import { Send, Bot, Loader2, Mic, Plus, Settings, User, Sparkles, Wand2, Paperclip, Image, Telescope, ShoppingBag, Lightbulb, MoreHorizontal, ChevronRight, Gavel, ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -32,47 +32,6 @@ import { ChatBubble } from './chat-bubble';
 import { cn } from '@/lib/utils';
 
 const initialMessages: ChatMessage[] = [];
-
-function SoundWaveIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 10v4" />
-      <path d="M6 7v10" />
-      <path d="M10 4v16" />
-      <path d="M14 7v10" />
-      <path d="M18 10v4" />
-    </svg>
-  )
-}
-
-function PaperPlaneIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m22 2-7 20-4-9-9-4Z" />
-      <path d="m22 2-11 11" />
-    </svg>
-  );
-}
 
 export function ChatInterface() {
   const { toast } = useToast();
@@ -209,35 +168,12 @@ export function ChatInterface() {
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
            <input type="hidden" name="maxTokens" value={512} />
-           <div className="relative flex w-full items-center rounded-full border bg-card shadow-sm">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon" className="rounded-full flex-shrink-0 ml-2 bg-primary/20 text-primary hover:bg-primary/30">
-                    <Plus className="h-5 w-5" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-60">
-                  <DropdownMenuLabel>Attach</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <Image className="mr-2 h-4 w-4" />
-                    <span>Photos & Files</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Telescope className="mr-2 h-4 w-4" />
-                    <span>Create image</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <ShoppingBag className="mr-2 h-4 w-4" />
-                    <span>Shop products</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+           <div className="flex flex-col w-full rounded-lg border bg-card p-2 shadow-sm">
               <Textarea
                 ref={textareaRef}
                 name="prompt"
                 placeholder="Say anything..."
-                className="flex-1 bg-transparent border-0 shadow-none resize-none min-h-[52px] p-3"
+                className="flex-1 bg-transparent border-0 shadow-none resize-none focus:outline-none"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 onKeyDown={(e) => {
@@ -252,19 +188,24 @@ export function ChatInterface() {
                 required
                 disabled={isPending}
               />
-              <div className="flex items-center gap-1 mr-2">
-                <Button type="button" variant="ghost" size="icon" className="rounded-full">
-                  <Mic className="h-5 w-5" />
-                </Button>
-                <Button 
-                  type="submit" 
-                  size="icon" 
-                  disabled={isPending || !prompt.trim()}
-                  aria-label="Send prompt"
-                  className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground h-9 w-9"
-                >
-                  {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <PaperPlaneIcon className="h-5 w-5" />}
-                </Button>
+              <div className="flex items-center justify-between mt-2">
+                 <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                    <Plus className="h-5 w-5" />
+                  </Button>
+                <div className="flex items-center gap-1">
+                  <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                    <Mic className="h-5 w-5" />
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    size="icon" 
+                    disabled={isPending || !prompt.trim()}
+                    aria-label="Send prompt"
+                    className="rounded-full bg-black text-white hover:bg-black/90 disabled:bg-muted disabled:text-muted-foreground h-9 w-9"
+                  >
+                    {isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowUp className="h-5 w-5" />}
+                  </Button>
+                </div>
               </div>
           </div>
         </form>
