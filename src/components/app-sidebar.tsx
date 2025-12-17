@@ -20,6 +20,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -53,11 +54,12 @@ export function AppSidebar() {
       defaultOpen={true}
     >
       <SidebarContent>
-        <SidebarHeader className="h-14">
+        <SidebarHeader className="h-14 flex items-center justify-between">
             <Button variant="ghost" className="w-full justify-start gap-2">
                 <MessageSquare className="size-5" />
                 <span>New Chat</span>
             </Button>
+            <SidebarTrigger />
         </SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
