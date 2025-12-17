@@ -75,7 +75,7 @@ export function AppSidebar() {
               <LogoIcon />
             </SidebarTrigger>
         </SidebarHeader>
-        <SidebarMenu className="flex-1">
+        <SidebarMenu className="flex-1 mr-1.5">
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="New chat" >
               <NewChatIcon />
