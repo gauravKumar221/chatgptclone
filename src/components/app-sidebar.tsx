@@ -49,8 +49,8 @@ export function AppSidebar() {
       className="border-sidebar-border"
       defaultOpen={true}
     >
-      <SidebarContent>
-        <SidebarHeader className="h-14 flex items-center justify-center p-2">
+      <SidebarContent className="p-2.5">
+        <SidebarHeader className="h-14 flex items-center justify-center">
             <SidebarTrigger>
               <LogoIcon />
             </SidebarTrigger>
