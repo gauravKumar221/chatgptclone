@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { intelligentDefaults } from '@/ai/flows/intelligent-defaults';
 import type { ChatMessage } from './types';
 import { models } from './mock-data';
+import { ai } from '@/ai/genkit';
+import { streamText } from 'genkit/ai';
 
 const generateResponseSchema = z.object({
   prompt: z.string().min(1, { message: 'Prompt cannot be empty.' }),
@@ -51,25 +53,19 @@ export async function generateResponse(
     const aiSettings = await intelligentDefaults({ prompt });
     const finalMaxTokens = aiSettings.maxTokens ?? maxTokens;
     
-    // Simulate API call latency
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    const mockResponseContent = 
-`This is a mock AI response for your prompt:
-
-> "${prompt}"
-
----
-**Parameters Used:**
-- **Model:** ${selectedModel?.name || model}
-- **Temperature:** ${temperature}
-- **Max Tokens:** ${finalMaxTokens} ${aiSettings.maxTokens ? `(AI-adjusted from ${maxTokens})` : '(user-defined)'}
-`;
+    const result = await streamText({
+      model: model,
+      prompt: prompt,
+      config: {
+        temperature: temperature,
+        maxOutputTokens: finalMaxTokens,
+      }
+    });
 
     const responseMessage: ChatMessage = {
       id: randomUUID(),
       role: 'assistant',
-      content: mockResponseContent,
+      content: result.text,
     };
 
     return { response: responseMessage };
