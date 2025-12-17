@@ -23,15 +23,11 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
-  Home,
-  Library,
-  MessageSquare,
+  AppWindow,
+  Book,
+  FilePenLine,
+  Image,
   Search,
-  Settings,
-  User,
-  Projector,
-  BotMessageSquare,
-  ChevronDown
 } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -56,7 +52,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarHeader className="h-14 flex items-center justify-between px-2">
             <Button variant="ghost" className="w-full justify-start gap-2">
-                <MessageSquare className="size-5" />
+                <FilePenLine className="size-5" />
                 <span className="group-data-[collapsible=icon]:hidden">New Chat</span>
             </Button>
             <SidebarTrigger />
@@ -68,17 +64,17 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton leftIcon={<Library />} tooltip="Library">
+            <SidebarMenuButton leftIcon={<Book />} tooltip="Library">
               <span className="group-data-[collapsible=icon]:hidden">Library</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton leftIcon={<BotMessageSquare />} tooltip="GPTs">
+            <SidebarMenuButton leftIcon={<AppWindow />} tooltip="GPTs">
                 <span className="group-data-[collapsible=icon]:hidden">GPTs</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton leftIcon={<Projector />} tooltip="Projects">
+            <SidebarMenuButton leftIcon={<Image />} tooltip="Projects">
                 <span className="group-data-[collapsible=icon]:hidden">Projects</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
