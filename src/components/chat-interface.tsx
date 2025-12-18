@@ -97,7 +97,7 @@ export function ChatInterface() {
                       {m.id.startsWith('gpt-4') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
                       <div className="flex flex-col">
                         <span className="font-semibold">{m.name}</span>
-                        <span className="text-xs text-muted-foreground whitespace-normal">{m.description}</span>
+                        <span className="text-xs text-muted-foreground whitespace-normal data-[highlighted]:text-white">{m.description}</span>
                       </div>
                     </div>
                   </SelectItem>
