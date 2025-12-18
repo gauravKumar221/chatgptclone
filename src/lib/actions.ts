@@ -47,8 +47,7 @@ export async function generateResponse(
   }
 
   const { prompt, model, temperature, maxTokens } = validatedFields.data;
-  const selectedModel = models.find(m => m.id === model);
-
+  
   try {
     const aiSettings = await intelligentDefaults({ prompt });
     const finalMaxTokens = aiSettings.maxTokens ?? maxTokens;
@@ -65,7 +64,7 @@ export async function generateResponse(
     const responseMessage: ChatMessage = {
       id: randomUUID(),
       role: 'assistant',
-      content: result.text,
+      content: await result.text(),
     };
 
     return { response: responseMessage };
