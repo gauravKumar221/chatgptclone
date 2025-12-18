@@ -6,7 +6,7 @@ import { intelligentDefaults } from '@/ai/flows/intelligent-defaults';
 import type { ChatMessage } from './types';
 import { models } from './mock-data';
 import { ai } from '@/ai/genkit';
-import { streamText } from 'genkit';
+import { generate } from 'genkit/ai';
 
 const generateResponseSchema = z.object({
   prompt: z.string().min(1, { message: 'Prompt cannot be empty.' }),
@@ -52,7 +52,7 @@ export async function generateResponse(
     const aiSettings = await intelligentDefaults({ prompt });
     const finalMaxTokens = aiSettings.maxTokens ?? maxTokens;
     
-    const result = await streamText({
+    const result = await ai.generate({
       model: model,
       prompt: prompt,
       config: {
@@ -64,7 +64,7 @@ export async function generateResponse(
     const responseMessage: ChatMessage = {
       id: randomUUID(),
       role: 'assistant',
-      content: await result.text(),
+      content: result.text,
     };
 
     return { response: responseMessage };
