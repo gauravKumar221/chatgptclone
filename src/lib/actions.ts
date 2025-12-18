@@ -6,7 +6,8 @@ import { intelligentDefaults } from '@/ai/flows/intelligent-defaults';
 import type { ChatMessage } from './types';
 import { models } from './mock-data';
 import { ai } from '@/ai/genkit';
-import { generate } from 'genkit/ai';
+import { generate } from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const generateResponseSchema = z.object({
   prompt: z.string().min(1, { message: 'Prompt cannot be empty.' }),
@@ -52,8 +53,8 @@ export async function generateResponse(
     const aiSettings = await intelligentDefaults({ prompt });
     const finalMaxTokens = aiSettings.maxTokens ?? maxTokens;
     
-    const result = await ai.generate({
-      model: model,
+    const result = await generate({
+      model: googleAI.model(model),
       prompt: prompt,
       config: {
         temperature: temperature,
