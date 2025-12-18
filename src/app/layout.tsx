@@ -23,7 +23,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased" suppressHydrationWarning>
         <ThemeProvider>
-          <SidebarProvider>
+          <SidebarProvider defaultOpen={true}>
             {children}
           </SidebarProvider>
           <Toaster />

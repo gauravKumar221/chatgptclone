@@ -47,7 +47,6 @@ export function AppSidebar() {
     <Sidebar
       collapsible="icon"
       className="border-sidebar-border"
-      defaultOpen={true}
     >
       <SidebarContent className="p-2.5">
         <SidebarHeader className="h-14 flex items-center justify-center">
