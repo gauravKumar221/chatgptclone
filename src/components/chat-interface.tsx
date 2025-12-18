@@ -80,8 +80,8 @@ export function ChatInterface() {
 
   return (
     <div className="flex flex-col h-screen">
-      <header className="sticky top-0 z-10 p-3">
-        <div className="flex h-14 items-center justify-between gap-4 rounded-full border bg-background/70 px-4 shadow-sm backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-10">
+        <div className="flex h-14 items-center justify-between gap-4 border-b bg-background/70 px-4 shadow-sm backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <Select name="model" value={model} onValueChange={setModel}>
