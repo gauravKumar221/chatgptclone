@@ -141,7 +141,7 @@ const SidebarProvider = React.forwardRef<
               } as React.CSSProperties
             }
             className={cn(
-              "flex min-h-svh w-full",
+              "",
               className
             )}
             ref={ref}
