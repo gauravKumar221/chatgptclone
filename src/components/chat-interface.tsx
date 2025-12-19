@@ -97,7 +97,7 @@ export function ChatInterface() {
                       {m.id.includes('pro') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
                       <div className="flex flex-col">
                         <span className="font-semibold">{m.name}</span>
-                        <span className="text-xs text-muted-foreground whitespace-normal data-[highlighted]:text-white">{m.description}</span>
+                        <span className="text-xs text-muted-foreground data-[highlighted]:text-white whitespace-normal">{m.description}</span>
                       </div>
                     </div>
                   </SelectItem>
@@ -130,7 +130,7 @@ export function ChatInterface() {
 
       <main className="flex-1 overflow-hidden">
         <ScrollArea className="h-full" ref={scrollAreaRef}>
-          <div className="space-y-6 p-4 md:p-8">
+          <div className="space-y-6 p-4">
             {messages.length === 0 && !isPending && (
               <div className="flex flex-col items-center justify-center h-full text-center py-20">
                 <h2 className="text-3xl font-bold mb-2">What's on your mind today?</h2>
