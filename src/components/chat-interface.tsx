@@ -81,7 +81,7 @@ export function ChatInterface() {
   return (
     <div className="flex flex-col h-screen">
       <header className="sticky top-0 z-10">
-        <div className="flex h-14 items-center justify-between gap-4 border-b bg-background/70 px-4 shadow-sm backdrop-blur-md sm:px-6">
+        <div className="flex h-14 items-center justify-between gap-4 border-b bg-background/70 shadow-sm backdrop-blur-md">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <Select name="model" value={model} onValueChange={setModel}>
@@ -130,7 +130,7 @@ export function ChatInterface() {
 
       <main className="flex-1 overflow-hidden">
         <ScrollArea className="h-full" ref={scrollAreaRef}>
-          <div className="p-4 md:p-8 space-y-6 max-w-3xl mx-auto">
+          <div className="p-4 md:p-8 space-y-6">
             {messages.length === 0 && !isPending && (
               <div className="flex flex-col items-center justify-center h-full text-center py-20">
                 <h2 className="text-3xl font-bold mb-2">What's on your mind today?</h2>
@@ -165,7 +165,7 @@ export function ChatInterface() {
             ]);
             formAction(formData);
           }}
-          className="max-w-3xl mx-auto"
+          className=""
         >
            <input type="hidden" name="model" value={model} />
            <input type="hidden" name="temperature" value={0.5} />
