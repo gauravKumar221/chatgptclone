@@ -79,9 +79,9 @@ export function ChatInterface() {
 
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-screen flex-1">
       <header className="sticky top-0 z-10">
-        <div className="flex h-14 items-center justify-between gap-4 border-b bg-background/70 shadow-sm backdrop-blur-md">
+        <div className="flex h-14 items-center justify-between gap-4 border-b bg-background/70 shadow-sm backdrop-blur-md px-4">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <Select name="model" value={model} onValueChange={setModel}>
@@ -94,7 +94,7 @@ export function ChatInterface() {
                 {models.map((m) => (
                   <SelectItem key={m.id} value={m.id}>
                     <div className="flex items-center gap-2">
-                      {m.id.startsWith('gpt-4') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
+                      {m.id.includes('pro') ? <Sparkles className="w-4 h-4" /> : <Wand2 className="w-4 h-4" />}
                       <div className="flex flex-col">
                         <span className="font-semibold">{m.name}</span>
                         <span className="text-xs text-muted-foreground whitespace-normal data-[highlighted]:text-white">{m.description}</span>
@@ -130,7 +130,7 @@ export function ChatInterface() {
 
       <main className="flex-1 overflow-hidden">
         <ScrollArea className="h-full" ref={scrollAreaRef}>
-          <div className="p-4 md:p-8 space-y-6">
+          <div className="space-y-6 p-4 md:p-8">
             {messages.length === 0 && !isPending && (
               <div className="flex flex-col items-center justify-center h-full text-center py-20">
                 <h2 className="text-3xl font-bold mb-2">What's on your mind today?</h2>
